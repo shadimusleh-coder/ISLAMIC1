@@ -8,10 +8,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Unpack app.zip
+            - name: Unpack app.zip
         run: |
-          mkdir ISLAMIC1
-          unzip -o -q app.zip -d ISLAMIC1
+          ls -la
+          ZIP=$(find . -iname "*.zip" -not -path "./.git/*" | head -n 1)
+          mkdir -p ISLAMIC1
+          if [ -n "$ZIP" ]; then unzip -o -q "$ZIP" -d ISLAMIC1; fi
           echo "sdk.dir=$ANDROID_HOME" > ISLAMIC1/local.properties
       - uses: actions/setup-java@v5
         with:
